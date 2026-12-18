@@ -1,24 +1,14 @@
-/* app/layout.tsx */
-import { Inter, JetBrains_Mono, Noto_Sans_JP } from "next/font/google";
+import type { Metadata } from "next";
+/* フォントはビルドに同梱（外部への通信なし） */
+import "@fontsource/zen-kaku-gothic-new/400.css";
+import "@fontsource/zen-kaku-gothic-new/700.css";
 import "./globals.css";
 
-/* 可変フォントを variable フォントとして読み込み */
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-const noto = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-noto",
-  display: "swap",
-});
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
+export const metadata: Metadata = {
+  title: "Akama System",
+  description:
+    "ソフトウェアエンジニア akama-hub のポートフォリオ。Python による AI 開発と、Angular / Next.js による Web システム開発。",
+};
 
 export default function RootLayout({
   children,
@@ -26,10 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="ja"
-      className={`${inter.variable} ${noto.variable} ${jetbrains.variable}`}
-    >
+    <html lang="ja">
       <body>{children}</body>
     </html>
   );

@@ -1,10 +1,16 @@
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-gray-200 dark:border-gray-800 mt-8">
-      <div className="container mx-auto px-4 py-6">
-        <p className="text-center text-sm text-gray-600 dark:text-gray-400">
-          © {new Date().getFullYear()} Akama System. All rights reserved.
-        </p>
+    <footer className="footer">
+      <div className="wrap">
+        <a
+          className="github"
+          href="https://github.com/akama-hub"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub プロフィールを見る
+        </a>
+        <p>© {new Date().getFullYear()} Akama System. All rights reserved.</p>
       </div>
     </footer>
   );
