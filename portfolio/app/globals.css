@@ -3,7 +3,6 @@
 /* 色は茜（あかね）1 色の濃淡だけで組む */
 :root {
   --akane: #b3172e;
-  --akane-deep: #7d0c1e;
   --on-akane: #fff3f4;
   --paper: #ffffff;
   --ink: #36060f;
@@ -60,11 +59,6 @@ a {
   overflow: hidden;
 }
 
-/* 広い画面では階段に合わせて左右いっぱいに置き、見出しと文字の重なりを防ぐ */
-.stage .wrap {
-  max-width: none;
-}
-
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -93,57 +87,45 @@ a {
 }
 
 .hero {
-  --rise: clamp(2.75rem, 5.4vw, 6rem);
+  container-type: inline-size;
   position: relative;
+  max-width: 80rem;
+  margin-inline: auto;
 }
 
 .hero h1 {
-  padding-top: clamp(1.5rem, 4vw, 3.5rem);
-  font-size: clamp(2rem, 4.6vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  position: absolute;
+  top: 2cqw;
+  left: 48cqw;
+  color: #f0c9cf;
+  font-family: "Borel", cursive;
+  font-size: 4.6cqw;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
-.stairs {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  align-items: end;
-  padding-top: 1rem;
-}
-
-.stair svg {
+.hero svg {
   display: block;
-  width: 84%;
-  margin-inline: auto;
-  fill: currentColor;
+  width: 100%;
 }
 
-.riser {
-  height: calc(var(--rise) * (var(--i) + 1));
-  margin-right: -1px; /* 段の境目に隙間を出さない */
-  background: var(--akane-deep);
+.hero path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* 見出しは階段の左上の空きに重ねる */
-@media (min-width: 768px) {
-  .hero h1 {
-    position: absolute;
-    inset: 0 0 auto;
-  }
-  .stairs {
-    padding-top: clamp(1rem, 2vw, 2rem);
-  }
-}
-
+/* 開いたときに一度だけ、ペンで書くように現れる */
 @media (prefers-reduced-motion: no-preference) {
-  .stair {
-    animation: climb 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-    animation-delay: calc(var(--i) * 90ms);
+  .hero path {
+    stroke-dasharray: 1 1;
+    animation: write 3.2s cubic-bezier(0.45, 0.1, 0.35, 1) backwards;
   }
-  @keyframes climb {
+  @keyframes write {
     from {
-      transform: translateY(calc(var(--rise) * (var(--i) + 1)));
+      stroke-dashoffset: 1;
     }
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 /* フォントはビルドに同梱（外部への通信なし） */
 import "@fontsource/zen-kaku-gothic-new/400.css";
 import "@fontsource/zen-kaku-gothic-new/700.css";
+import "@fontsource/borel/latin-400.css"; /* ヒーローの筆記体 */
 import "./globals.css";
 
 export const metadata: Metadata = {

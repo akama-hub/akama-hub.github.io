@@ -1,35 +1,18 @@
-import type { CSSProperties } from "react";
-
-/* 200 × 200 のマス目に描いたロゴの文字。1 文字が階段の 1 段に乗る */
-const A =
-  "M0 200 70 0H130L200 200H147L135 162H65L53 200ZM79 120H121L100 54Z";
-const K = "M8 0H58V76L128 0H192L108 90 196 200H132L75 126 58 144V200H8Z";
-const M = "M4 200V0H58L100 84 142 0H196V200H148V88L112 158H88L52 88V200Z";
-
-const letters = [A, K, A, M, A];
+/* 一筆書きの「akama」。最後の a から出た線が、そのまま下線になる */
+const akama =
+  "M100 -50C100 -80 82 -100 56 -100C28 -100 12 -78 12 -50C12 -22 28 0 56 0C82 0 102 -26 103 -98C101 -50 96 0 132 0C158 0 170 -30 178 -90C186 -150 214 -176 202 -212C188 -244 168 -206 168 -140C168 -90 168 -40 168 0C168 -16 168 -30 169 -46C184 -98 220 -112 228 -86C232 -62 202 -48 169 -46C206 -48 202 0 262 0C282 0 294 0 318 0C346 0 362 -22 362 -50C362 -80 344 -100 318 -100C290 -100 274 -78 274 -50C274 -22 290 0 318 0C344 0 364 -26 365 -98C363 -50 358 0 394 0C416 0 414 -98 436 -98C458 -98 446 -30 444 0C448 -56 466 -98 486 -98C508 -98 496 -30 494 0C498 -56 516 -98 536 -98C564 -98 522 0 572 0C592 0 604 0 628 0C656 0 672 -22 672 -50C672 -80 654 -100 628 -100C600 -100 584 -78 584 -50C584 -22 600 0 628 0C654 0 674 -26 675 -98C673 -50 668 0 704 0C752 0 748 84 644 84C444 84 284 66 184 92";
 
 export default function Hero() {
   return (
     <section className="hero">
-      <h1 className="wrap">
+      <h1>
         Step by Step,
         <br />
         Shape Tomorrow.
       </h1>
-      <div className="stairs" role="img" aria-label="Akama">
-        {letters.map((d, i) => (
-          <div
-            key={i}
-            className="stair"
-            style={{ "--i": i } as CSSProperties}
-          >
-            <svg viewBox="0 0 200 200" aria-hidden>
-              <path d={d} fillRule="evenodd" />
-            </svg>
-            <div className="riser" />
-          </div>
-        ))}
-      </div>
+      <svg viewBox="0 0 800 390" role="img" aria-label="akama">
+        <path pathLength={1} d={akama} transform="translate(34 252)" />
+      </svg>
     </section>
   );
 }
